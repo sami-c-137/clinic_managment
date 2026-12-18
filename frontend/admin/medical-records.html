@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medical Records - DDU Health Clinic</title>
+    <link rel="icon" href="../images/images3.png" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="medical-records" data-title="Medical Records">
+    <div class="container">
+      <aside class="sidebar" id="sidebar"></aside>
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+      <main class="main">
+        <header class="topbar" id="topbar"></header>
+        <div id="pageContent">
+<div class="page-header"><div><h2>Medical records</h2><p>Diagnosis and treatment notes for each consultation.</p></div>
+  <button type="button" class="btn" id="addRecordBtn"><span class="material-icons">note_add</span>New record</button></div>
+<div class="toolbar"><div class="search-box grow"><span class="material-icons">search</span><input id="recordSearch" type="search" placeholder="Search patient, doctor or diagnosis…" /></div></div>
+<div class="table-wrap"><table><thead><tr><th>Record</th><th>Date</th><th>Patient</th><th>Doctor</th><th>Diagnosis</th><th>Actions</th></tr></thead><tbody id="recordTable"><tr><td class="empty-state" colspan="6">Loading…</td></tr></tbody></table></div><div class="pager" id="recordPager"></div>
+
+<div id="recordModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="recordModalTitle">
+  <div class="modal-content ">
+    <div class="modal-head"><h3 id="recordModalTitle">New medical record</h3>
+      <button type="button" class="icon-btn" onclick="closeModal('recordModal')" aria-label="Close"><span class="material-icons">close</span></button></div>
+    <div class="modal-body">
+<form id="recordForm" class="form-grid" onsubmit="event.preventDefault(); saveRecord()">
+  <div class="field full"><label for="appointmentSelect">Appointment <span class="req">*</span></label><select id="appointmentSelect" required></select>
+    <div class="hint">Saving a record marks the appointment as Completed.</div></div>
+  <div class="field full"><label for="diagnosis">Diagnosis <span class="req">*</span></label><input id="diagnosis" required /></div>
+  <div class="field full"><label for="symptoms">Symptoms</label><textarea id="symptoms"></textarea></div>
+  <div class="field full"><label for="treatment">Treatment</label><textarea id="treatment"></textarea></div>
+  <div class="field full"><label for="notes">Notes</label><textarea id="notes"></textarea></div>
+</form></div>
+    <div class="modal-foot"><button type="button" class="btn btn-outline" onclick="closeModal('recordModal')">Cancel</button><button type="submit" form="recordForm" class="btn">Save record</button></div>
+  </div>
+</div>
+<div id="recordView" class="modal" role="dialog" aria-modal="true" aria-labelledby="recordViewTitle">
+  <div class="modal-content ">
+    <div class="modal-head"><h3 id="recordViewTitle">Medical record</h3>
+      <button type="button" class="icon-btn" onclick="closeModal('recordView')" aria-label="Close"><span class="material-icons">close</span></button></div>
+    <div class="modal-body"><div id="recordDetail"></div></div>
+    <div class="modal-foot"><button type="button" class="btn btn-outline" onclick="closeModal('recordView')">Close</button><a class="btn promptRx" id="recordRx" href="prescriptions.html">Write prescription</a></div>
+  </div>
+</div>
+        </div>
+      </main>
+    </div>
+    <div id="toasts" class="toasts"></div>
+    <script src="../js/common.js"></script>
+    <script src="../js/medical-records.js"></script>
+  </body>
+</html>

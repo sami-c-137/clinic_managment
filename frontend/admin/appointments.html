@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Appointments - DDU Health Clinic</title>
+    <link rel="icon" href="../images/images3.png" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="appointments" data-title="Appointments">
+    <div class="container">
+      <aside class="sidebar" id="sidebar"></aside>
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+      <main class="main">
+        <header class="topbar" id="topbar"></header>
+        <div id="pageContent">
+<div class="page-header"><div><h2>Appointments</h2><p id="apptSub">Schedule and follow patient visits.</p></div>
+  <button type="button" class="btn bookOnly" id="addApptBtn"><span class="material-icons">event_available</span>Book appointment</button></div>
+<div class="toolbar"><div class="search-box grow"><span class="material-icons">search</span><input id="apptSearch" type="search" placeholder="Search patient, doctor or reason…" /></div>
+  <div class="date-filter"><span class="material-icons" aria-hidden="true">calendar_month</span><input type="date" id="dateFilter" aria-label="Filter appointments by date" /></div>
+  <button type="button" class="btn btn-outline btn-sm date-clear" id="clearDate"><span class="material-icons" aria-hidden="true">close</span>Clear</button></div>
+<div class="chips" id="statusChips" style="margin-bottom:14px"></div>
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>Time</th><th>Patient</th><th>Doctor</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead><tbody id="apptTable"><tr><td class="empty-state" colspan="7">Loading…</td></tr></tbody></table></div><div class="pager" id="apptPager"></div>
+
+<div id="apptModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="apptModalTitle">
+  <div class="modal-content ">
+    <div class="modal-head"><h3 id="apptModalTitle">Book appointment</h3>
+      <button type="button" class="icon-btn" onclick="closeModal('apptModal')" aria-label="Close"><span class="material-icons">close</span></button></div>
+    <div class="modal-body">
+<form id="apptForm" class="form-grid" onsubmit="event.preventDefault(); saveAppointment()">
+  <div class="field full"><label for="patientSelect">Patient <span class="req">*</span></label><select id="patientSelect" required></select></div>
+  <div class="field full"><label for="doctorSelect">Doctor <span class="req">*</span></label><select id="doctorSelect" required></select></div>
+  <div class="field"><label for="appointment_date">Date <span class="req">*</span></label><input type="date" id="appointment_date" required /></div>
+  <div class="field"><label for="appointment_time">Time <span class="req">*</span></label><input type="time" id="appointment_time" required /></div>
+  <div class="field full"><label for="reason">Reason for visit</label><input id="reason" placeholder="e.g. Fever and headache" /></div>
+</form></div>
+    <div class="modal-foot"><button type="button" class="btn btn-outline" onclick="closeModal('apptModal')">Cancel</button><button type="submit" form="apptForm" class="btn">Book appointment</button></div>
+  </div>
+</div>
+        </div>
+      </main>
+    </div>
+    <div id="toasts" class="toasts"></div>
+    <script src="../js/common.js"></script>
+    <script src="../js/appointments.js"></script>
+  </body>
+</html>

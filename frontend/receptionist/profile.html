@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Account - DDU Health Clinic</title>
+    <link rel="icon" href="../images/images3.png" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="profile" data-title="My Account">
+    <div class="container">
+      <aside class="sidebar" id="sidebar"></aside>
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+      <main class="main">
+        <header class="topbar" id="topbar"></header>
+        <div id="pageContent">
+<div id="forceNote" class="alert warning hidden"><span class="material-icons">lock_reset</span><span>For security, you must set a new password before continuing.</span></div>
+<div class="profile-grid">
+  <section class="panel"><h2>My profile</h2>
+    <form id="profileForm" class="form-grid" onsubmit="event.preventDefault(); saveProfile()">
+      <div class="field full"><label for="p_name">Full name</label><input id="p_name" required /></div>
+      <div class="field"><label for="p_email">Email (login)</label><input id="p_email" disabled /></div>
+      <div class="field"><label for="p_phone">Phone</label><input id="p_phone" /></div>
+      <div class="field"><label>Role</label><input id="p_role" disabled /></div>
+      <div class="field"><label>Last login</label><input id="p_last" disabled /></div>
+      <div class="full"><button type="submit" class="btn">Save profile</button></div>
+    </form></section>
+  <section class="panel"><h2>Change password</h2>
+    <form id="passForm" class="form-grid" onsubmit="event.preventDefault(); changePassword()">
+      <div class="field full"><label for="cur">Current password</label><input id="cur" type="password" autocomplete="current-password" required /></div>
+      <div class="field full"><label for="nw">New password</label><input id="nw" type="password" minlength="8" autocomplete="new-password" required /><div class="strength"><i id="strengthBar"></i></div><div class="hint">At least 8 characters. Mix letters, numbers and symbols.</div></div>
+      <div class="field full"><label for="nw2">Confirm new password</label><input id="nw2" type="password" autocomplete="new-password" required /></div>
+      <div class="full"><button type="submit" class="btn">Update password</button></div>
+    </form></section>
+</div>
+        </div>
+      </main>
+    </div>
+    <div id="toasts" class="toasts"></div>
+    <script src="../js/common.js"></script>
+    <script src="../js/profile.js"></script>
+  </body>
+</html>

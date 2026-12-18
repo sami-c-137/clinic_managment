@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Billing &amp; Payments - DDU Health Clinic</title>
+    <link rel="icon" href="../images/images3.png" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="billing" data-title="Billing &amp; Payments">
+    <div class="container">
+      <aside class="sidebar" id="sidebar"></aside>
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+      <main class="main">
+        <header class="topbar" id="topbar"></header>
+        <div id="pageContent">
+<div class="cards" id="billCards"></div>
+<div class="page-header"><div><h2>Invoices</h2><p>Create invoices and record payments.</p></div>
+  <button type="button" class="btn" id="addInvoiceBtn"><span class="material-icons">receipt_long</span>New invoice</button></div>
+<div class="toolbar"><div class="search-box grow"><span class="material-icons">search</span><input id="invSearch" type="search" placeholder="Search patient or invoice number…" /></div></div>
+<div class="chips" id="invChips" style="margin-bottom:14px"></div>
+<div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Date</th><th>Patient</th><th>Total</th><th>Status</th><th>Method</th><th>Actions</th></tr></thead><tbody id="invTable"><tr><td class="empty-state" colspan="7">Loading…</td></tr></tbody></table></div><div class="pager" id="invPager"></div>
+
+<div id="invModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="invModalTitle">
+  <div class="modal-content ">
+    <div class="modal-head"><h3 id="invModalTitle">New invoice</h3>
+      <button type="button" class="icon-btn" onclick="closeModal('invModal')" aria-label="Close"><span class="material-icons">close</span></button></div>
+    <div class="modal-body">
+<form id="invForm" class="form-grid" onsubmit="event.preventDefault(); saveInvoice()">
+  <div class="field full"><label for="patientSelect">Patient <span class="req">*</span></label><select id="patientSelect" required></select></div>
+  <div class="field"><label for="consultation_fee">Consultation fee</label><input id="consultation_fee" type="number" min="0" step="0.01" value="0" /></div>
+  <div class="field"><label for="lab_fee">Laboratory fee</label><input id="lab_fee" type="number" min="0" step="0.01" value="0" /></div>
+  <div class="field"><label for="medicine_fee">Medicine fee</label><input id="medicine_fee" type="number" min="0" step="0.01" value="0" /></div>
+  <div class="field"><label for="other_fee">Other fees</label><input id="other_fee" type="number" min="0" step="0.01" value="0" /></div>
+  <div class="selected-bar full"><span>Total</span><span id="invTotal">0 ETB</span></div>
+</form></div>
+    <div class="modal-foot"><button type="button" class="btn btn-outline" onclick="closeModal('invModal')">Cancel</button><button type="submit" form="invForm" class="btn">Create invoice</button></div>
+  </div>
+</div>
+<div id="payModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
+  <div class="modal-content narrow">
+    <div class="modal-head"><h3 id="payModalTitle">Record payment</h3>
+      <button type="button" class="icon-btn" onclick="closeModal('payModal')" aria-label="Close"><span class="material-icons">close</span></button></div>
+    <div class="modal-body">
+<p id="payWho" class="muted" style="margin-top:0"></p>
+<form id="payForm" onsubmit="event.preventDefault(); savePayment()"><div class="field"><label for="payMethod">Payment method</label>
+  <select id="payMethod"><option>Cash</option><option>Mobile money</option><option>Bank transfer</option><option>Insurance</option></select></div></form></div>
+    <div class="modal-foot"><button type="button" class="btn btn-outline" onclick="closeModal('payModal')">Cancel</button><button type="submit" form="payForm" class="btn btn-success">Mark as paid</button></div>
+  </div>
+</div>
+        </div>
+      </main>
+    </div>
+    <div id="toasts" class="toasts"></div>
+    <script src="../js/common.js"></script>
+    <script src="../js/billing.js"></script>
+  </body>
+</html>

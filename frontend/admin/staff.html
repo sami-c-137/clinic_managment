@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff Accounts - DDU Health Clinic</title>
+    <link rel="icon" href="../images/images3.png" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="staff" data-title="Staff Accounts">
+    <div class="container">
+      <aside class="sidebar" id="sidebar"></aside>
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+      <main class="main">
+        <header class="topbar" id="topbar"></header>
+        <div id="pageContent">
+<div class="cards" id="staffCards"></div>
+<div class="page-header"><div><h2>Staff &amp; user accounts</h2><p>Create accounts, change roles, reset passwords and switch access on or off.</p></div>
+  <button type="button" class="btn" id="addStaffBtn"><span class="material-icons">person_add</span>Add staff account</button></div>
+<div class="toolbar"><div class="search-box grow"><span class="material-icons">search</span><input id="staffSearch" type="search" placeholder="Search name, email or phone…" /></div>
+  <select id="roleFilter" aria-label="Filter by role"><option value="">All roles</option><option>Admin</option><option>Doctor</option><option>Receptionist</option><option>Pharmacist</option><option>Lab Technician</option></select>
+  <select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option>Active</option><option>Inactive</option></select></div>
+<div class="table-wrap"><table><thead><tr><th>Staff member</th><th>Role</th><th>Phone</th><th>Status</th><th>Last login</th><th>Created</th><th>Actions</th></tr></thead><tbody id="staffTable"><tr><td class="empty-state" colspan="7">Loading…</td></tr></tbody></table></div><div class="pager" id="staffPager"></div>
+
+<div id="staffModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="staffModalTitle">
+  <div class="modal-content ">
+    <div class="modal-head"><h3 id="staffModalTitle">Add staff account</h3>
+      <button type="button" class="icon-btn" onclick="closeModal('staffModal')" aria-label="Close"><span class="material-icons">close</span></button></div>
+    <div class="modal-body">
+<form id="staffForm" class="form-grid" autocomplete="off" onsubmit="event.preventDefault(); saveStaff()">
+  <input type="hidden" id="staffId" />
+  <div class="field full"><label for="full_name">Full name <span class="req">*</span></label><input id="full_name" required /></div>
+  <div class="field"><label for="email">Email <span class="req">*</span></label><input id="email" type="email" required /></div>
+  <div class="field"><label for="phone">Phone</label><input id="phone" /></div>
+  <div class="field"><label for="role">Role <span class="req">*</span></label><select id="role" required><option value="">Select role</option><option>Admin</option><option>Doctor</option><option>Receptionist</option><option>Pharmacist</option><option>Lab Technician</option></select></div>
+  <div class="field hidden" id="specWrap"><label for="specialization">Specialization</label><input id="specialization" placeholder="e.g. General Practitioner" /></div>
+  <div class="field full" id="passWrap"><label for="password">Temporary password <span class="req">*</span></label>
+    <input id="password" type="text" minlength="8" required />
+    <div class="strength"><i id="strengthBar"></i></div><div class="hint">At least 8 characters.</div></div>
+  <div class="field full" id="mustWrap"><label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="must_change" checked /> Require the user to change this password at first login</label></div>
+</form></div>
+    <div class="modal-foot"><button type="button" class="btn btn-outline" onclick="closeModal('staffModal')">Cancel</button><button type="submit" form="staffForm" class="btn" id="saveStaffBtn">Save account</button></div>
+  </div>
+</div>
+<div id="resetModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+  <div class="modal-content narrow">
+    <div class="modal-head"><h3 id="resetModalTitle">Reset password</h3>
+      <button type="button" class="icon-btn" onclick="closeModal('resetModal')" aria-label="Close"><span class="material-icons">close</span></button></div>
+    <div class="modal-body">
+<p id="resetWho" class="muted" style="margin-top:0"></p>
+<form id="resetForm" onsubmit="event.preventDefault(); resetPassword()">
+  <div class="field"><label for="newPass">New temporary password</label>
+    <input id="newPass" type="text" minlength="8" required /></div>
+  <div class="field" style="margin-top:12px"><label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="resetForce" checked /> Force a password change at next login</label></div>
+</form></div>
+    <div class="modal-foot"><button type="button" class="btn btn-outline" onclick="closeModal('resetModal')">Cancel</button><button type="submit" form="resetForm" class="btn">Reset password</button></div>
+  </div>
+</div>
+        </div>
+      </main>
+    </div>
+    <div id="toasts" class="toasts"></div>
+    <script src="../js/common.js"></script>
+    <script src="../js/staff.js"></script>
+  </body>
+</html>

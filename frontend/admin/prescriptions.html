@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prescriptions - DDU Health Clinic</title>
+    <link rel="icon" href="../images/images3.png" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="prescriptions" data-title="Prescriptions">
+    <div class="container">
+      <aside class="sidebar" id="sidebar"></aside>
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+      <main class="main">
+        <header class="topbar" id="topbar"></header>
+        <div id="pageContent">
+<div class="page-header"><div><h2>Prescriptions</h2><p id="rxSub">Medicines prescribed by doctors.</p></div>
+  <button type="button" class="btn writeOnly" id="addRxBtn"><span class="material-icons">add</span>New prescription</button></div>
+<div class="toolbar"><div class="search-box grow"><span class="material-icons">search</span><input id="rxSearch" type="search" placeholder="Search patient, doctor or medicine…" /></div></div>
+<div class="chips" id="rxChips" style="margin-bottom:14px"></div>
+<div class="table-wrap"><table><thead><tr><th>No.</th><th>Date</th><th>Patient</th><th>Doctor</th><th>Medicines</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rxTable"><tr><td class="empty-state" colspan="7">Loading…</td></tr></tbody></table></div><div class="pager" id="rxPager"></div>
+
+<div id="rxModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="rxModalTitle">
+  <div class="modal-content wide">
+    <div class="modal-head"><h3 id="rxModalTitle">New prescription</h3>
+      <button type="button" class="icon-btn" onclick="closeModal('rxModal')" aria-label="Close"><span class="material-icons">close</span></button></div>
+    <div class="modal-body">
+<div class="form-grid">
+  <div class="field full"><label for="recordSelect">Medical record <span class="req">*</span></label><select id="recordSelect"></select></div>
+</div>
+<h4 style="margin:18px 0 8px">Add medicine</h4>
+<div class="form-grid">
+  <div class="field full"><label for="medicineSelect">Medicine</label><select id="medicineSelect"></select></div>
+  <div class="field"><label for="dosage">Dosage</label><input id="dosage" placeholder="e.g. 500 mg" /></div>
+  <div class="field"><label for="frequency">Frequency</label><input id="frequency" placeholder="e.g. 3 times daily" /></div>
+  <div class="field"><label for="duration">Duration</label><input id="duration" placeholder="e.g. 5 days" /></div>
+  <div class="field"><label for="rxQty">Quantity to dispense</label><input id="rxQty" type="number" min="1" value="1" /></div>
+  <div class="field full"><label for="instructions">Instructions</label><input id="instructions" placeholder="e.g. After meals" /></div>
+  <div class="full"><button type="button" class="btn btn-outline" id="addMedBtn"><span class="material-icons">add</span>Add to prescription</button></div>
+</div>
+<ul class="med-list" id="medicineList"></ul></div>
+    <div class="modal-foot"><button type="button" class="btn btn-outline" onclick="closeModal('rxModal')">Cancel</button><button type="button" class="btn" id="saveRxBtn">Save prescription</button></div>
+  </div>
+</div>
+        </div>
+      </main>
+    </div>
+    <div id="toasts" class="toasts"></div>
+    <script src="../js/common.js"></script>
+    <script src="../js/prescriptions.js"></script>
+  </body>
+</html>

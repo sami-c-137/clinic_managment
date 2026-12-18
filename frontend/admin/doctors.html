@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Doctors - DDU Health Clinic</title>
+    <link rel="icon" href="../images/images3.png" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="doctors" data-title="Doctors">
+    <div class="container">
+      <aside class="sidebar" id="sidebar"></aside>
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+      <main class="main">
+        <header class="topbar" id="topbar"></header>
+        <div id="pageContent">
+<div class="page-header"><div><h2>Doctors</h2><p>Clinic physicians, consultation fees and availability.</p></div>
+  <button type="button" class="btn adminOnly" id="addDoctorBtn"><span class="material-icons">add</span>Add doctor</button></div>
+<div class="toolbar"><div class="search-box grow"><span class="material-icons">search</span><input id="doctorSearch" type="search" placeholder="Search name or specialization…" /></div></div>
+<div class="table-wrap"><table><thead><tr><th>Doctor</th><th>Specialization</th><th>Phone</th><th>Fee</th><th>Availability</th><th>Actions</th></tr></thead><tbody id="doctorTable"><tr><td class="empty-state" colspan="6">Loading…</td></tr></tbody></table></div><div class="pager" id="doctorPager"></div>
+
+<div id="doctorModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="doctorModalTitle">
+  <div class="modal-content ">
+    <div class="modal-head"><h3 id="doctorModalTitle">Add doctor</h3>
+      <button type="button" class="icon-btn" onclick="closeModal('doctorModal')" aria-label="Close"><span class="material-icons">close</span></button></div>
+    <div class="modal-body">
+<form id="doctorForm" class="form-grid" onsubmit="event.preventDefault(); saveDoctor()">
+  <input type="hidden" id="doctorId" />
+  <div class="field"><label for="d_name">Full name <span class="req">*</span></label><input id="d_name" required /></div>
+  <div class="field"><label for="d_spec">Specialization <span class="req">*</span></label><input id="d_spec" required /></div>
+  <div class="field"><label for="d_phone">Phone</label><input id="d_phone" /></div>
+  <div class="field"><label for="d_email">Email</label><input id="d_email" type="email" /></div>
+  <div class="field"><label for="d_fee">Consultation fee (ETB)</label><input id="d_fee" type="number" min="0" step="0.01" value="0" /></div>
+  <div class="field"><label for="d_days">Available days</label><input id="d_days" placeholder="Mon – Fri" /></div>
+  <div class="field full"><label for="d_time">Available time</label><input id="d_time" placeholder="08:00 – 17:00" /></div>
+</form></div>
+    <div class="modal-foot"><button type="button" class="btn btn-outline" onclick="closeModal('doctorModal')">Cancel</button><button type="submit" form="doctorForm" class="btn">Save doctor</button></div>
+  </div>
+</div>
+        </div>
+      </main>
+    </div>
+    <div id="toasts" class="toasts"></div>
+    <script src="../js/common.js"></script>
+    <script src="../js/doctors.js"></script>
+  </body>
+</html>

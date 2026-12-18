@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: clinic-backend
+    runtime: node
+    rootDir: backend
+    plan: free            # change to "starter" for a real clinic (free sleeps after 15 min idle)
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: TZ
+        value: Africa/Addis_Ababa
+      - key: DATABASE_URL     # Supabase "Session pooler" connection string
+        sync: false
+      - key: FRONTEND_URL     # your Vercel URL, e.g. https://your-clinic.vercel.app
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true

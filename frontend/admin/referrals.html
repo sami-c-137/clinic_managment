@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Referrals - DDU Health Clinic</title>
+    <link rel="icon" href="../images/images3.png" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="referrals" data-title="Referrals">
+    <div class="container">
+      <aside class="sidebar" id="sidebar"></aside>
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+      <main class="main">
+        <header class="topbar" id="topbar"></header>
+        <div id="pageContent">
+<div class="page-header"><div><h2>Referrals</h2><p>Refer patients to hospitals and specialists. Every referral can be printed as a letter.</p></div>
+  <button type="button" class="btn" id="addRefBtn"><span class="material-icons">forward_to_inbox</span>New referral</button></div>
+<div class="toolbar"><div class="search-box grow"><span class="material-icons">search</span><input id="refSearch" type="search" placeholder="Search patient, facility or reference…" /></div></div>
+<div class="chips" id="refChips" style="margin-bottom:14px"></div>
+<div class="table-wrap"><table><thead><tr><th>Reference</th><th>Date</th><th>Patient</th><th>Referred by</th><th>Referred to</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead><tbody id="refTable"><tr><td class="empty-state" colspan="8">Loading…</td></tr></tbody></table></div><div class="pager" id="refPager"></div>
+
+<div id="refModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="refModalTitle">
+  <div class="modal-content wide">
+    <div class="modal-head"><h3 id="refModalTitle">New referral</h3>
+      <button type="button" class="icon-btn" onclick="closeModal('refModal')" aria-label="Close"><span class="material-icons">close</span></button></div>
+    <div class="modal-body">
+<form id="refForm" class="form-grid" onsubmit="event.preventDefault(); saveReferral()">
+  <div class="field full"><label for="patientSelect">Patient <span class="req">*</span></label><select id="patientSelect" required></select></div>
+  <div class="field full adminOnly"><label for="doctorSelect">Referring doctor <span class="req">*</span></label><select id="doctorSelect"></select></div>
+  <div class="field"><label for="referred_facility">Refer to (hospital / facility) <span class="req">*</span></label><input id="referred_facility" required /></div>
+  <div class="field"><label for="referred_department">Department / specialty</label><input id="referred_department" placeholder="e.g. Cardiology" /></div>
+  <div class="field"><label for="referred_doctor">Receiving doctor</label><input id="referred_doctor" /></div>
+  <div class="field"><label for="referral_date">Referral date</label><input id="referral_date" type="date" /></div>
+  <div class="field full"><span class="lbl">Priority</span><div class="seg">
+    <label><input type="radio" name="priority" value="Routine" checked />Routine</label>
+    <label><input type="radio" name="priority" value="Urgent" />Urgent</label>
+    <label><input type="radio" name="priority" value="Emergency" />Emergency</label></div></div>
+  <div class="field full"><label for="reason">Reason for referral <span class="req">*</span></label><textarea id="reason" required></textarea></div>
+  <div class="field full"><label for="diagnosis">Diagnosis</label><input id="diagnosis" /></div>
+  <div class="field full"><label for="clinical_summary">Clinical summary / findings</label><textarea id="clinical_summary"></textarea></div>
+  <div class="field full"><label for="treatment_given">Treatment given so far</label><textarea id="treatment_given"></textarea></div>
+  <div class="field full"><label for="notes">Additional notes</label><textarea id="notes"></textarea></div>
+</form></div>
+    <div class="modal-foot"><button type="button" class="btn btn-outline" onclick="closeModal('refModal')">Cancel</button><button type="submit" form="refForm" class="btn">Save referral</button></div>
+  </div>
+</div>
+        </div>
+      </main>
+    </div>
+    <div id="toasts" class="toasts"></div>
+    <script src="../js/common.js"></script>
+    <script src="../js/referrals.js"></script>
+  </body>
+</html>

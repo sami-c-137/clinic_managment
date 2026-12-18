@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laboratory - DDU Health Clinic</title>
+    <link rel="icon" href="../images/images3.png" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="lab" data-title="Laboratory">
+    <div class="container">
+      <aside class="sidebar" id="sidebar"></aside>
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+      <main class="main">
+        <header class="topbar" id="topbar"></header>
+        <div id="pageContent">
+<div class="cards" id="labCards"></div>
+<div class="page-header"><div><h2>Lab requests &amp; results</h2><p id="labSub">Order tests, enter results and print reports.</p></div>
+  <button type="button" class="btn orderOnly" id="addLabBtn"><span class="material-icons">add</span>New lab order</button></div>
+<div class="toolbar"><div class="search-box grow"><span class="material-icons">search</span><input id="labSearch" type="search" placeholder="Search patient, test or doctor…" /></div></div>
+<div class="chips" id="labChips" style="margin-bottom:14px"></div>
+<div class="table-wrap"><table><thead><tr><th>Order</th><th>Date</th><th>Patient</th><th>Test</th><th>Priority</th><th>Requested by</th><th>Status</th><th>Result</th><th>Actions</th></tr></thead><tbody id="labTable"><tr><td class="empty-state" colspan="9">Loading…</td></tr></tbody></table></div><div class="pager" id="labPager"></div>
+
+<div id="labModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="labModalTitle">
+  <div class="modal-content wide">
+    <div class="modal-head"><h3 id="labModalTitle">New lab order</h3>
+      <button type="button" class="icon-btn" onclick="closeModal('labModal')" aria-label="Close"><span class="material-icons">close</span></button></div>
+    <div class="modal-body">
+<form id="labForm" onsubmit="event.preventDefault(); saveLabOrder()">
+  <div class="form-grid">
+    <div class="field full"><label for="patientSelect">Patient <span class="req">*</span></label><select id="patientSelect" required></select></div>
+    <div class="field full adminOnly"><label for="doctorSelect">Requesting doctor <span class="req">*</span></label><select id="doctorSelect"></select></div>
+    <div class="field full"><span class="lbl">Priority</span><div class="seg">
+      <label><input type="radio" name="labPriority" value="Routine" checked />Routine</label>
+      <label><input type="radio" name="labPriority" value="Urgent" />Urgent</label>
+      <label><input type="radio" name="labPriority" value="STAT" />STAT</label></div></div>
+    <div class="field full"><label for="clinical_notes">Clinical notes / reason for test</label><textarea id="clinical_notes" style="min-height:60px"></textarea></div>
+  </div>
+  <h4 style="margin:18px 0 8px">Select tests</h4>
+  <div class="search-box" style="margin-bottom:12px"><span class="material-icons">search</span><input id="testSearch" type="search" placeholder="Filter tests…" /></div>
+  <div class="test-groups" id="testGroups"></div>
+  <div class="selected-bar" style="margin-top:14px"><span id="selCount">0 tests selected</span><button type="button" class="btn btn-ghost btn-sm" id="clearTests">Clear selection</button></div>
+</form></div>
+    <div class="modal-foot"><button type="button" class="btn btn-outline" onclick="closeModal('labModal')">Cancel</button><button type="submit" form="labForm" class="btn" id="saveLabBtn">Send order</button></div>
+  </div>
+</div>
+<div id="resultModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="resultModalTitle">
+  <div class="modal-content wide">
+    <div class="modal-head"><h3 id="resultModalTitle">Enter lab results</h3>
+      <button type="button" class="icon-btn" onclick="closeModal('resultModal')" aria-label="Close"><span class="material-icons">close</span></button></div>
+    <div class="modal-body">
+<div id="resultHead" class="result-head"></div>
+<div class="table-wrap"><table class="result-table"><thead><tr><th>Parameter</th><th>Result</th><th>Unit</th><th>Reference range</th><th>Flag</th></tr></thead><tbody id="resultBody"></tbody></table></div></div>
+    <div class="modal-foot"><button type="button" class="btn btn-outline" onclick="closeModal('resultModal')">Cancel</button><button type="button" class="btn btn-success" id="saveResultBtn"><span class="material-icons">check</span>Save results</button></div>
+  </div>
+</div>
+        </div>
+      </main>
+    </div>
+    <div id="toasts" class="toasts"></div>
+    <script src="../js/common.js"></script>
+    <script src="../js/lab.js"></script>
+  </body>
+</html>
