@@ -10,7 +10,7 @@
 //  - Deployed (Vercel): "/api", which vercel.json forwards to the Render backend.
 //  - Set window.API_URL before this script to point somewhere else.
 const API =
-  window.API_URL ||
+  https://clinic-backend-zltz.onrender.com
   (/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname) || !location.protocol.startsWith("http")
     ? `${location.protocol.startsWith("http") ? location.protocol : "http:"}//${location.hostname || "localhost"}:3000/api`
     : "/api");
