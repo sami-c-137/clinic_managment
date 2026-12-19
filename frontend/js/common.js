@@ -4,16 +4,8 @@
    role based sidebar + top bar, toasts, confirm dialog, modals, pager.
    ===================================================================== */
 
-// Works from http://localhost:3000, Live Server, XAMPP or another PC on the LAN
-// API base URL.
-//  - On your own computer / local network: the backend on port 3000.
-//  - Deployed (Vercel): "/api", which vercel.json forwards to the Render backend.
-//  - Set window.API_URL before this script to point somewhere else.
-const API =
-  https://clinic-backend-zltz.onrender.com
-  (/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname) || !location.protocol.startsWith("http")
-    ? `${location.protocol.startsWith("http") ? location.protocol : "http:"}//${location.hostname || "localhost"}:3000/api`
-    : "/api");
+// API base URL for the deployed Render backend.
+const API = "https://clinic-managment-j1rn.onrender.com/api";
 
 const CLINIC_NAME = "DDU Health Clinic";
 
@@ -100,7 +92,7 @@ async function api(path, { method = "GET", body } = {}) {
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
-    throw new Error("Cannot reach the server. Is the backend running on port 3000?");
+    throw new Error("Cannot reach the server. Please try again later.");
   }
 
   let data = {};
