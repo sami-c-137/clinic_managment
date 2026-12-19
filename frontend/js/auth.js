@@ -1,13 +1,6 @@
 // Login page logic. API base is defined here (common.js is only for signed-in pages).
-// API base URL.
-//  - On your own computer / local network: the backend on port 3000.
-//  - Deployed (Vercel): "/api", which vercel.json forwards to the Render backend.
-//  - Set window.API_URL before this script to point somewhere else.
-const API =
-  https://clinic-managment-j1rn.onrender.com/api/auth/login
-  (/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname) || !location.protocol.startsWith("http")
-    ? `${location.protocol.startsWith("http") ? location.protocol : "http:"}//${location.hostname || "localhost"}:3000/api`
-    : "/api");
+// API base URL for the deployed Render backend.
+const API = "https://clinic-managment-j1rn.onrender.com/api";
 
 const ROLE_HOME = {
   Admin: "frontend/admin/dashboard.html",
@@ -68,7 +61,7 @@ async function login() {
     }
     window.location.href = home;
   } catch {
-    message.textContent = "Cannot reach the server. Make sure the backend is running.";
+    message.textContent = "Cannot reach the server. Please try again later.";
   } finally {
     button.disabled = false;
     button.textContent = "Login";
