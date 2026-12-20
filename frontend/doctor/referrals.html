@@ -27,8 +27,8 @@
       <button type="button" class="icon-btn" onclick="closeModal('refModal')" aria-label="Close"><span class="material-icons">close</span></button></div>
     <div class="modal-body">
 <form id="refForm" class="form-grid" onsubmit="event.preventDefault(); saveReferral()">
-  <div class="field full"><label for="patientSelect">Patient <span class="req">*</span></label><select id="patientSelect" required></select></div>
-  <div class="field full adminOnly"><label for="doctorSelect">Referring doctor <span class="req">*</span></label><select id="doctorSelect"></select></div>
+   <div class="field full"><label for="patientSelect">Patient <span class="req">*</span></label><input id="patientSelectSearch" class="selection-search" type="search" placeholder="Search patients…" aria-label="Search patients" autocomplete="off" /><select id="patientSelect" required></select></div>
+  <div class="field full adminOnly"><label for="doctorSelect">Referring doctor <span class="req">*</span></label><input id="doctorSelectSearch" class="selection-search" type="search" placeholder="Search doctors…" aria-label="Search doctors" autocomplete="off" /><select id="doctorSelect"></select></div>
   <div class="field"><label for="referred_facility">Refer to (hospital / facility) <span class="req">*</span></label><input id="referred_facility" required /></div>
   <div class="field"><label for="referred_department">Department / specialty</label><input id="referred_department" placeholder="e.g. Cardiology" /></div>
   <div class="field"><label for="referred_doctor">Receiving doctor</label><input id="referred_doctor" /></div>
