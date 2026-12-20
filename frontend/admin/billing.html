@@ -28,7 +28,7 @@
       <button type="button" class="icon-btn" onclick="closeModal('invModal')" aria-label="Close"><span class="material-icons">close</span></button></div>
     <div class="modal-body">
 <form id="invForm" class="form-grid" onsubmit="event.preventDefault(); saveInvoice()">
-  <div class="field full"><label for="patientSelect">Patient <span class="req">*</span></label><select id="patientSelect" required></select></div>
+    <div class="field full"><label for="patientSelect">Patient <span class="req">*</span></label><input id="patientSelectSearch" class="selection-search" type="search" placeholder="Search patients…" aria-label="Search patients" autocomplete="off" /><select id="patientSelect" required></select></div>
   <div class="field"><label for="consultation_fee">Consultation fee</label><input id="consultation_fee" type="number" min="0" step="0.01" value="0" /></div>
   <div class="field"><label for="lab_fee">Laboratory fee</label><input id="lab_fee" type="number" min="0" step="0.01" value="0" /></div>
   <div class="field"><label for="medicine_fee">Medicine fee</label><input id="medicine_fee" type="number" min="0" step="0.01" value="0" /></div>
