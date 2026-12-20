@@ -29,8 +29,8 @@
     <div class="modal-body">
 <form id="labForm" onsubmit="event.preventDefault(); saveLabOrder()">
   <div class="form-grid">
-    <div class="field full"><label for="patientSelect">Patient <span class="req">*</span></label><select id="patientSelect" required></select></div>
-    <div class="field full adminOnly"><label for="doctorSelect">Requesting doctor <span class="req">*</span></label><select id="doctorSelect"></select></div>
+     <div class="field full"><label for="patientSelect">Patient <span class="req">*</span></label><input id="patientSelectSearch" class="selection-search" type="search" placeholder="Search patients…" aria-label="Search patients" autocomplete="off" /><select id="patientSelect" required></select></div>
+    <div class="field full adminOnly"><label for="doctorSelect">Requesting doctor <span class="req">*</span></label><input id="doctorSelectSearch" class="selection-search" type="search" placeholder="Search doctors…" aria-label="Search doctors" autocomplete="off" /><select id="doctorSelect"></select></div>
     <div class="field full"><span class="lbl">Priority</span><div class="seg">
       <label><input type="radio" name="labPriority" value="Routine" checked />Routine</label>
       <label><input type="radio" name="labPriority" value="Urgent" />Urgent</label>
