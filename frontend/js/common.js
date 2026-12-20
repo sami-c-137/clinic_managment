@@ -58,6 +58,22 @@ const MENUS = {
     ["Laboratory", ["lab"]],
   ],
 };
+/* ---- shared theme toggle ----------------------------------------- */
+function applyTheme(theme) {
+  const next = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem("theme", next);
+  const button = document.getElementById("themeToggle");
+  if (button) {
+    const dark = next === "dark";
+    button.setAttribute("aria-pressed", String(dark));
+    button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    button.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
+    button.innerHTML = `<span class="material-icons">${dark ? "light_mode" : "dark_mode"}</span>`;
+  }
+}
+
+applyTheme(localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
 
 /* ---- session ------------------------------------------------------ */
 const getToken = () => localStorage.getItem("token");
