@@ -42,11 +42,26 @@ if (ready) (() => {
   });
 
   if (canBook) {
+       function filterOptions(selectId, searchId) {
+      const query = val(searchId).trim().toLowerCase();
+      const select = document.getElementById(selectId);
+      Array.from(select.options).forEach((option, index) => {
+        option.hidden = index > 0 && !option.textContent.toLowerCase().includes(query);
+        if (option.selected && option.hidden) select.value = "";
+      });
+    }
+    [["patientSelect", "patientSelectSearch"], ["doctorSelect", "doctorSelectSearch"]].forEach(([selectId, searchId]) => {
+      document.getElementById(searchId).addEventListener("input", () => filterOptions(selectId, searchId));
+    });
     document.getElementById("addApptBtn").addEventListener("click", async () => {
       document.getElementById("apptForm").reset();
       appointment_date.min = todayISO(); appointment_date.value = todayISO();
       openModal("apptModal");
-      try { await Promise.all([fillPatients("patientSelect"), fillDoctors("doctorSelect")]); } catch (e) { fail(e); }
+       try {
+        await Promise.all([fillPatients("patientSelect"), fillDoctors("doctorSelect")]);
+        filterOptions("patientSelect", "patientSelectSearch");
+        filterOptions("doctorSelect", "doctorSelectSearch");
+      } catch (e) { fail(e); }
     });
     window.saveAppointment = async () => {
       try {
