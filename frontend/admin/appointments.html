@@ -29,8 +29,8 @@
       <button type="button" class="icon-btn" onclick="closeModal('apptModal')" aria-label="Close"><span class="material-icons">close</span></button></div>
     <div class="modal-body">
 <form id="apptForm" class="form-grid" onsubmit="event.preventDefault(); saveAppointment()">
-  <div class="field full"><label for="patientSelect">Patient <span class="req">*</span></label><select id="patientSelect" required></select></div>
-  <div class="field full"><label for="doctorSelect">Doctor <span class="req">*</span></label><select id="doctorSelect" required></select></div>
+   <div class="field full"><label for="patientSelect">Patient <span class="req">*</span></label><input id="patientSelectSearch" class="selection-search" type="search" placeholder="Search patients…" aria-label="Search patients" autocomplete="off" /><select id="patientSelect" required></select></div>
+  <div class="field full"><label for="doctorSelect">Doctor <span class="req">*</span></label><input id="doctorSelectSearch" class="selection-search" type="search" placeholder="Search doctors…" aria-label="Search doctors" autocomplete="off" /><select id="doctorSelect" required></select></div>
   <div class="field"><label for="appointment_date">Date <span class="req">*</span></label><input type="date" id="appointment_date" required /></div>
   <div class="field"><label for="appointment_time">Time <span class="req">*</span></label><input type="time" id="appointment_time" required /></div>
   <div class="field full"><label for="reason">Reason for visit</label><input id="reason" placeholder="e.g. Fever and headache" /></div>
