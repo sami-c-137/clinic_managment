@@ -79,8 +79,7 @@ function applyTheme(theme) {
   }
 }
 
-applyTheme(localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-
+applyTheme(localStorage.getItem("theme") || "light");
 /* ---- session ------------------------------------------------------ */
 const getToken = () => localStorage.getItem("token");
 function getUser() {
