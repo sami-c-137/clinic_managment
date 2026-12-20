@@ -4,10 +4,13 @@
    role based sidebar + top bar, toasts, confirm dialog, modals, pager.
    ===================================================================== */
 
-const API =
-  location.protocol.startsWith("http") && location.hostname
-    ? `${location.protocol}//${location.hostname}:3000/api`
-    : "http://localhost:3000/api";
+// Backend API URL
+
+// Production (Vercel/Netlify): Render backend URL
+
+const API = window.location.hostname === "localhost"
+  ? "http://localhost:3000/api"
+  : "https://clinic-managment-j1rn.onrender.com/api";
 
 const CLINIC_NAME = "DDU Health Clinic";
 
