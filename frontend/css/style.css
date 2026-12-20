@@ -41,6 +41,57 @@
   --sidebar-w: 260px;
 }
 
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --brand: #70a5f5;
+  --brand-dark: #93b9fa;
+  --brand-soft: #1b3558;
+  --accent: #f6c84b;
+  --accent-soft: #4a3b16;
+  --navy: #dbeafe;
+  --navy-2: #111827;
+  --text: #e5edf7;
+  --muted: #a7b4c5;
+  --page: #0b1220;
+  --surface: #111827;
+  --border: #263449;
+  --border-strong: #3a4a60;
+  --success: #86efac;
+  --success-soft: #173729;
+  --warning: #fcd34d;
+  --warning-soft: #4a3918;
+  --danger: #fca5a5;
+  --danger-soft: #4a2024;
+  --info: #7dd3fc;
+  --info-soft: #17354a;
+  --neutral: #cbd5e1;
+  --neutral-soft: #2a3647;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow: 0 6px 22px rgba(0, 0, 0, 0.30);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.50);
+}
+
+html[data-theme="dark"] .sidebar {
+  background: var(--page);
+  border-right: 1px solid var(--border);
+  color: var(--text);
+}
+html[data-theme="dark"] .sidebar .brand {
+  color: var(--text);
+  border-bottom-color: var(--border);
+}
+html[data-theme="dark"] .sidebar .brand small,
+html[data-theme="dark"] .menu li a {
+  color: var(--muted);
+}
+html[data-theme="dark"] .menu li a:hover,
+html[data-theme="dark"] .menu li.active a {
+  background: var(--surface);
+  color: var(--text);
+}
+html[data-theme="dark"] .sidebar-foot {
+  border-top-color: var(--border);
+}
 /* 2. BASE ------------------------------------------------------------ */
 * {
   box-sizing: border-box;
@@ -155,7 +206,7 @@ button:disabled {
   font-size: 18px;
 }
 .btn-outline {
-  background: #fff;
+  background: var(--surface);
   color: var(--brand);
   border-color: var(--border-strong);
 }
@@ -199,7 +250,7 @@ button:disabled {
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: #fff;
+   background: var(--surface);
   color: var(--neutral);
 }
 .icon-btn:hover {
@@ -613,6 +664,22 @@ body > footer p {
   gap: 12px;
   min-width: 0;
 }
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--brand);
+}
+.theme-toggle .material-icons {
+  font-size: 20px;
+}
 .topbar h1 {
   margin: 0;
   color: var(--navy);
@@ -824,7 +891,7 @@ body > footer p {
   height: 42px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  background: #fff;
+  background: var(--surface);
   transition:
     border-color 0.15s,
     box-shadow 0.15s;
@@ -871,7 +938,7 @@ body > footer p {
   overflow-x: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: #fff;
+  background: var(--surface);
 }
 .panel .table-wrap {
   border: 0;
@@ -892,7 +959,7 @@ td {
 th {
   position: sticky;
   top: 0;
-  background: #f8fafc;
+ background: var(--surface);
   color: var(--muted);
   font-size: 12px;
   font-weight: 700;
@@ -901,7 +968,7 @@ th {
   white-space: nowrap;
 }
 tbody tr:hover {
-  background: #f8fbff;
+  background: var(--surface);
 }
 tbody tr:last-child td {
   border-bottom: 0;
@@ -971,7 +1038,7 @@ td small,
   padding: 6px 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--surface);
   color: var(--text);
   font-weight: 600;
 }
@@ -993,7 +1060,7 @@ td small,
   padding: 6px 14px;
   border: 1px solid var(--border-strong);
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface);
   color: var(--neutral);
   font-size: 13px;
   font-weight: 600;
@@ -1112,7 +1179,8 @@ textarea {
   padding: 10px 12px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  background: #fff;
+  background: var(--surface);
+  color: var(--text);
 }
 input:focus,
 select:focus,
@@ -1147,7 +1215,7 @@ textarea {
   margin-bottom: 5px;
   font-size: 13px;
   font-weight: 600;
-  color: #334155;
+  color: var(--text);
 }
 .req {
   color: var(--danger);
@@ -1191,7 +1259,7 @@ fieldset {
   padding: 10px 12px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  background: #fff;
+  background: var(--surface);
   cursor: pointer;
   transition:
     border-color 0.15s,
@@ -1240,7 +1308,7 @@ fieldset {
   position: relative;
   margin: 0;
   padding: 8px 14px;
-  background: #fff;
+  background: var(--surface);
   cursor: pointer;
   font-weight: 600;
   font-size: 13.5px;
@@ -1317,7 +1385,7 @@ fieldset {
 }
 .modal-content {
   width: min(640px, 100%);
-  background: #fff;
+  background: var(--surface);
   border-radius: 14px;
   box-shadow: var(--shadow-lg);
   animation: pop 0.16s ease-out;
@@ -1361,7 +1429,7 @@ fieldset {
   gap: 10px;
   padding: 14px 22px;
   border-top: 1px solid var(--border);
-  background: #f8fafc;
+  background: var(--page);
   border-radius: 0 0 14px 14px;
 }
 
@@ -1674,7 +1742,38 @@ fieldset {
   text-align: center;
 }
 
+
 /* Responsive */
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .profile,
+html[data-theme="dark"] .toolbar,
+html[data-theme="dark"] .field label,
+html[data-theme="dark"] .field > span.lbl,
+html[data-theme="dark"] .kv dt,
+html[data-theme="dark"] .kv dd {
+  color: var(--text);
+}
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .profile,
+html[data-theme="dark"] .date-filter,
+html[data-theme="dark"] .icon-btn,
+html[data-theme="dark"] .chip,
+html[data-theme="dark"] .seg,
+html[data-theme="dark"] .seg label,
+html[data-theme="dark"] .pager button {
+  background: var(--surface);
+}
+html[data-theme="dark"] .btn-outline {
+  background: var(--surface);
+  color: var(--brand);
+}
+html[data-theme="dark"] th {
+  background: var(--page);
+}
+html[data-theme="dark"] tbody tr:hover,
+html[data-theme="dark"] .table-wrap {
+  background: var(--surface);
+}
 @media (max-width: 1000px) {
   .sidebar {
     position: fixed;
