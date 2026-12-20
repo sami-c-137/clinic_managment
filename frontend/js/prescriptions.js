@@ -48,8 +48,21 @@ if (ready) (() => {
   /* ---- new prescription (doctor / admin) ---- */
   const drawCart = () => (medicineList.innerHTML = cart.map((m, i) => `<li><span><strong>${esc(m.name)}</strong> ×${m.quantity} — ${esc([m.dosage, m.frequency, m.duration].filter(Boolean).join(", "))}</span>
     <button type="button" class="icon-btn danger" data-rm="${i}" aria-label="Remove"><span class="material-icons">close</span></button></li>`).join(""));
+   function filterOptions(selectId, searchId) {
+    const query = val(searchId).trim().toLowerCase();
+    const select = document.getElementById(selectId);
+    Array.from(select.options).forEach((option, index) => {
+      option.hidden = index > 0 && !option.textContent.toLowerCase().includes(query);
+      if (option.selected && option.hidden) select.value = "";
+    });
+  }
+  [["recordSelect", "recordSelectSearch"], ["medicineSelect", "medicineSelectSearch"]].forEach(([selectId, searchId]) => {
+    document.getElementById(searchId).addEventListener("input", () => filterOptions(selectId, searchId));
+  });
   async function openNew(recordId) {
     cart = []; drawCart();
+    document.getElementById("recordSelectSearch").value = "";
+    document.getElementById("medicineSelectSearch").value = "";
     ["dosage", "frequency", "duration", "instructions"].forEach((f) => (document.getElementById(f).value = ""));
     rxQty.value = 1;
     openModal("rxModal");
