@@ -21,6 +21,12 @@ if (ready) (() => {
   }
   function open(p) {
     document.getElementById("patientForm").reset();
+    const today = new Date();
+    document.getElementById("date_of_birth").max = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0"),
+    ].join("-");
     document.getElementById("patientModalTitle").textContent = p ? "Edit patient" : "Register patient";
     patientId.value = p ? p.id : "";
     if (p) ["first_name","last_name","gender","phone","email","address","blood_group","emergency_contact"].forEach((f) => (document.getElementById(f).value = p[f] || ""));
