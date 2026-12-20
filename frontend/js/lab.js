@@ -83,12 +83,25 @@ if (ready) (() => {
     testGroups.querySelectorAll(".test-group").forEach((g) => g.classList.toggle("hidden", !g.querySelector(".check-card:not(.hidden)")));
   });
 
+    function filterOptions(selectId, searchId) {
+    const query = val(searchId).trim().toLowerCase();
+    const select = document.getElementById(selectId);
+    Array.from(select.options).forEach((option, index) => {
+      option.hidden = index > 0 && !option.textContent.toLowerCase().includes(query);
+      if (option.selected && option.hidden) select.value = "";
+    });
+  }
+  [["patientSelect", "patientSelectSearch"], ["doctorSelect", "doctorSelectSearch"]].forEach(([selectId, searchId]) => {
+    document.getElementById(searchId).addEventListener("input", () => filterOptions(selectId, searchId));
+  });
   addLabBtn.addEventListener("click", async () => {
     labForm.reset(); testSearch.value = ""; openModal("labModal");
     try {
       const jobs = [fillPatients("patientSelect"), apiList("/lab-tests/types").then((t) => { types = t; drawTests(); })];
       if (isAdmin) jobs.push(fillDoctors("doctorSelect", "Select requesting doctor"));
       await Promise.all(jobs);
+      filterOptions("patientSelect", "patientSelectSearch");
+      if (isAdmin) filterOptions("doctorSelect", "doctorSelectSearch");
     } catch (e) { fail(e); }
   });
   window.saveLabOrder = async () => {
