@@ -26,6 +26,15 @@ if (ready) (() => {
     document.getElementById("recordRx").href = `prescriptions.html?record=${r.id}`;
     openModal("recordView");
   });
+   function filterAppointments() {
+    const query = val("appointmentSelectSearch").trim().toLowerCase();
+    const select = document.getElementById("appointmentSelect");
+    Array.from(select.options).forEach((option, index) => {
+      option.hidden = index > 0 && !option.textContent.toLowerCase().includes(query);
+      if (option.selected && option.hidden) select.value = "";
+    });
+  }
+  document.getElementById("appointmentSelectSearch").addEventListener("input", filterAppointments);
   document.getElementById("addRecordBtn").addEventListener("click", async () => {
     document.getElementById("recordForm").reset();
     openModal("recordModal");
