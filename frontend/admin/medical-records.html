@@ -26,7 +26,7 @@
       <button type="button" class="icon-btn" onclick="closeModal('recordModal')" aria-label="Close"><span class="material-icons">close</span></button></div>
     <div class="modal-body">
 <form id="recordForm" class="form-grid" onsubmit="event.preventDefault(); saveRecord()">
-  <div class="field full"><label for="appointmentSelect">Appointment <span class="req">*</span></label><select id="appointmentSelect" required></select>
+ <div class="field full"><label for="appointmentSelect">Appointment <span class="req">*</span></label><input id="appointmentSelectSearch" class="selection-search" type="search" placeholder="Search date, patient or doctor…" aria-label="Search appointments" autocomplete="off" /><select id="appointmentSelect" required></select>
     <div class="hint">Saving a record marks the appointment as Completed.</div></div>
   <div class="field full"><label for="diagnosis">Diagnosis <span class="req">*</span></label><input id="diagnosis" required /></div>
   <div class="field full"><label for="symptoms">Symptoms</label><textarea id="symptoms"></textarea></div>
