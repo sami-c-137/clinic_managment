@@ -1163,6 +1163,9 @@ fieldset {
   border: 0;
   min-width: 0;
 }
+.selection-search {
+  margin-bottom: 8px;
+}
 
 /* Selectable check list (lab test order form) */
 .test-groups {
