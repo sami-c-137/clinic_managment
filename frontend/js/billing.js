@@ -30,10 +30,18 @@ if (ready) (() => {
   }
   const total = () => ["consultation_fee", "lab_fee", "medicine_fee", "other_fee"].reduce((s, f) => s + (Number(val(f)) || 0), 0);
   ["consultation_fee", "lab_fee", "medicine_fee", "other_fee"].forEach((f) => document.getElementById(f).addEventListener("input", () => (invTotal.textContent = money(total()))));
-
+   function filterPatients() {
+    const query = val("patientSelectSearch").trim().toLowerCase();
+    const select = document.getElementById("patientSelect");
+    Array.from(select.options).forEach((option, index) => {
+      option.hidden = index > 0 && !option.textContent.toLowerCase().includes(query);
+      if (option.selected && option.hidden) select.value = "";
+    });
+  }
+  document.getElementById("patientSelectSearch").addEventListener("input", filterPatients);
   addInvoiceBtn.addEventListener("click", async () => {
     invForm.reset(); invTotal.textContent = money(0); openModal("invModal");
-    try { await fillPatients("patientSelect"); } catch (e) { fail(e); }
+    try { await fillPatients("patientSelect"); filterPatients(); } catch (e) { fail(e); }
   });
   window.saveInvoice = async () => {
     try {
