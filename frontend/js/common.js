@@ -4,8 +4,10 @@
    role based sidebar + top bar, toasts, confirm dialog, modals, pager.
    ===================================================================== */
 
-// API base URL for the deployed Render backend.
-const API = "https://clinic-managment-j1rn.onrender.com/api";
+const API =
+  location.protocol.startsWith("http") && location.hostname
+    ? `${location.protocol}//${location.hostname}:3000/api`
+    : "http://localhost:3000/api";
 
 const CLINIC_NAME = "DDU Health Clinic";
 
@@ -58,6 +60,7 @@ const MENUS = {
     ["Laboratory", ["lab"]],
   ],
 };
+
 /* ---- shared theme toggle ----------------------------------------- */
 function applyTheme(theme) {
   const next = theme === "dark" ? "dark" : "light";
@@ -108,7 +111,7 @@ async function api(path, { method = "GET", body } = {}) {
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
-    throw new Error("Cannot reach the server. Please try again later.");
+    throw new Error("Cannot reach the server. Is the backend running on port 3000?");
   }
 
   let data = {};
@@ -361,11 +364,18 @@ function buildShell(user) {
         <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"><span class="material-icons">menu</span></button>
         <div><h1>${esc(title)}</h1><span class="date">${dateStr}</span></div>
       </div>
-      <a class="profile" href="profile.html" title="My account">
-        <span class="avatar">${esc(initials(user.name))}</span>
-        <div><strong id="userName">${esc(user.name)}</strong><small>${esc(user.role)}</small></div>
-      </a>`;
+      <div class="topbar-right">
+        <button type="button" class="theme-toggle icon-btn" id="themeToggle" aria-label="Switch theme"></button>
+        <a class="profile" href="profile.html" title="My account">
+          <span class="avatar">${esc(initials(user.name))}</span>
+          <div><strong id="userName">${esc(user.name)}</strong><small>${esc(user.role)}</small></div>
+        </a>
+      </div>`;
     document.getElementById("menuToggle").addEventListener("click", () => document.body.classList.add("nav-open"));
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
+    applyTheme(document.documentElement.dataset.theme);
   }
   const back = document.getElementById("sidebarBackdrop");
   if (back) back.addEventListener("click", () => document.body.classList.remove("nav-open"));
