@@ -31,10 +31,25 @@ if (ready) (() => {
     const s = e.target.closest("select[data-st]"); if (!s) return;
     try { ok((await api(`/referrals/${s.dataset.st}/status`, { method: "PUT", body: { status: s.value } })).message); load(); } catch (err) { fail(err); load(); }
   });
+  function filterOptions(selectId, searchId) {
+    const query = val(searchId).trim().toLowerCase();
+    const select = document.getElementById(selectId);
+    Array.from(select.options).forEach((option, index) => {
+      option.hidden = index > 0 && !option.textContent.toLowerCase().includes(query);
+      if (option.selected && option.hidden) select.value = "";
+    });
+  }
+  [["patientSelect", "patientSelectSearch"], ["doctorSelect", "doctorSelectSearch"]].forEach(([selectId, searchId]) => {
+    document.getElementById(searchId).addEventListener("input", () => filterOptions(selectId, searchId));
+  });
 
   addRefBtn.addEventListener("click", async () => {
     refForm.reset(); referral_date.value = todayISO(); openModal("refModal");
-    try { await Promise.all([fillPatients("patientSelect"), isAdmin ? fillDoctors("doctorSelect", "Select referring doctor") : null]); } catch (e) { fail(e); }
+   try {
+      await Promise.all([fillPatients("patientSelect"), isAdmin ? fillDoctors("doctorSelect", "Select referring doctor") : null]);
+      filterOptions("patientSelect", "patientSelectSearch");
+      if (isAdmin) filterOptions("doctorSelect", "doctorSelectSearch");
+    } catch (e) { fail(e); }
   });
   window.saveReferral = async () => {
     const body = { patient_id: val("patientSelect"), priority: (document.querySelector('input[name="priority"]:checked') || {}).value };
