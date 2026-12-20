@@ -27,11 +27,11 @@
       <button type="button" class="icon-btn" onclick="closeModal('rxModal')" aria-label="Close"><span class="material-icons">close</span></button></div>
     <div class="modal-body">
 <div class="form-grid">
-  <div class="field full"><label for="recordSelect">Medical record <span class="req">*</span></label><select id="recordSelect"></select></div>
+   <div class="field full"><label for="recordSelect">Medical record <span class="req">*</span></label><input id="recordSelectSearch" class="selection-search" type="search" placeholder="Search patient, doctor or diagnosis…" aria-label="Search medical records" autocomplete="off" /><select id="recordSelect"></select></div>
 </div>
 <h4 style="margin:18px 0 8px">Add medicine</h4>
 <div class="form-grid">
-  <div class="field full"><label for="medicineSelect">Medicine</label><select id="medicineSelect"></select></div>
+   <div class="field full"><label for="medicineSelect">Medicine</label><input id="medicineSelectSearch" class="selection-search" type="search" placeholder="Search medicines…" aria-label="Search medicines" autocomplete="off" /><select id="medicineSelect"></select></div>
   <div class="field"><label for="dosage">Dosage</label><input id="dosage" placeholder="e.g. 500 mg" /></div>
   <div class="field"><label for="frequency">Frequency</label><input id="frequency" placeholder="e.g. 3 times daily" /></div>
   <div class="field"><label for="duration">Duration</label><input id="duration" placeholder="e.g. 5 days" /></div>
